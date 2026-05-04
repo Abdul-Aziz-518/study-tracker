@@ -1,10 +1,10 @@
-{%extends "base.html"%}
+{% extends "base.html" %}
 
 {% block content %}
-    <h1> 📚 Study Tracker 📚 </h1>
-    <p>Welcome!! Track your study topics here.</p>
-
-    <div class ="stats">
+    <h1>📚 Study Tracker</h1>
+    <p>Welcome, Abdul! Track your study topics here.</p>
+    
+    <div class="stats">
         <div class="stat-box">
             <h2>5</h2>
             <p>Total Topics</p>
@@ -17,5 +17,10 @@
             <h2>2</h2>
             <p>Pending</p>
         </div>
+    </div>  <!-- STATS DIV CLOSES HERE! -->
+    
+    <!-- Button is OUTSIDE the stats div, so it goes below -->
+    <div style="margin-top: 30px; text-align: center;">
+        <a href="/add" class="btn-primary">➕ Add New Topic</a>
     </div>
-{%endblock%}
+{% endblock %}
