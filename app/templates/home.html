@@ -1,26 +1,71 @@
 {% extends "base.html" %}
 
+{% block title %}Study Tracker Dashboard{% endblock %}
+
 {% block content %}
-    <h1>📚 Study Tracker</h1>
-    <p>Welcome, Abdul! Track your study topics here.</p>
-    
+    <div class="page-header">
+        <div>
+            <h1>📚 Study Tracker</h1>
+            <p class="lead">Keep track of your topics, mark progress, and manage your study plan from one dashboard.</p>
+        </div>
+        <a href="{{ url_for('main.add_topic_page') }}" class="btn-primary">➕ Add New Topic</a>
+    </div>
+
     <div class="stats">
         <div class="stat-box">
-            <h2>5</h2>
+            <h2>{{ total }}</h2>
             <p>Total Topics</p>
         </div>
         <div class="stat-box">
-            <h2>3</h2>
+            <h2>{{ completed }}</h2>
             <p>Completed</p>
         </div>
         <div class="stat-box">
-            <h2>2</h2>
+            <h2>{{ pending }}</h2>
             <p>Pending</p>
         </div>
-    </div>  <!-- STATS DIV CLOSES HERE! -->
-    
-    <!-- Button is OUTSIDE the stats div, so it goes below -->
-    <div style="margin-top: 30px; text-align: center;">
-        <a href="/add" class="btn-primary">➕ Add New Topic</a>
     </div>
+
+    {% if topics %}
+        <table class="topic-table">
+            <thead>
+                <tr>
+                    <th>Topic</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for topic in topics %}
+                    <tr>
+                        <td>{{ topic.title }}</td>
+                        <td>{{ topic.description or 'No description yet' }}</td>
+                        <td>
+                            <span class="status-badge {{ 'complete' if topic.completed else 'pending' }}">
+                                {{ 'Completed' if topic.completed else 'Pending' }}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="actions">
+                                <form method="POST" action="{{ url_for('main.toggle_topic', topic_id=topic.id) }}" style="display:inline;">
+                                    <button type="submit" class="small-btn toggle">
+                                        {{ 'Undo' if topic.completed else 'Complete' }}
+                                    </button>
+                                </form>
+                                <a href="{{ url_for('main.edit_topic', topic_id=topic.id) }}" class="small-btn edit">Edit</a>
+                                <form method="POST" action="{{ url_for('main.delete_topic', topic_id=topic.id) }}" style="display:inline;">
+                                    <button type="submit" class="small-btn delete">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="empty-state">
+            <p>You haven’t added any study topics yet. Click “Add New Topic” to get started.</p>
+        </div>
+    {% endif %}
 {% endblock %}

@@ -1,14 +1,23 @@
-{%extends "base.html"%}
-{%block content%}
-    <h1>➕ Add New Topic ➕</h1>
+{% extends "base.html" %}
 
-    <form method="POST" action="/">
+{% block title %}Add Topic{% endblock %}
+
+{% block content %}
+    <h1>➕ Add New Topic</h1>
+    <p class="lead">Create a new topic to track what you want to study next.</p>
+
+    <form method="POST" action="{{ url_for('main.add_topic_page') }}">
         <div class="form-group">
-            <label for="topic">Topic Name:</label>
+            <label for="topic">Topic Name</label>
             <input type="text" id="topic" name="topic" required>
         </div>
 
+        <div class="form-group">
+            <label for="description">Description (optional)</label>
+            <textarea id="description" name="description" placeholder="Add some details about this topic..."></textarea>
+        </div>
+
         <button type="submit">Add Topic</button>
-        <a href="/" class="btn-secondary">Cancel</a>
+        <a href="{{ url_for('main.home') }}" class="btn-secondary">Cancel</a>
     </form>
-{%endblock%}
+{% endblock %}
